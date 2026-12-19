@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shiny Living Dex</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Shiny Living Dex</h1>
+  <div class="total"><b id="count">0 / 1025</b><div class="bar"><i id="fill"></i></div></div>
+  <div class="actions">
+    <button id="save" disabled>Sauvegarder</button>
+    <button id="help" class="ghost">Aide</button>
+    <button id="cfg" class="ghost">Réglages</button>
+  </div>
+</header>
+<nav id="tabs" aria-label="Générations"></nav>
+<main>
+  <input id="q" type="search" placeholder="Rechercher un nom ou un numéro" aria-label="Rechercher">
+  <p id="status" role="status"></p>
+  <div id="grid"></div>
+</main>
+<dialog id="dlg">
+  <form method="dialog">
+    <h2>Réglages</h2>
+    <label>Token GitHub (fine-grained, permission « Contents : read/write » sur ce repo)
+      <input id="token" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+    <label>Repo (laisser vide pour la détection automatique)
+      <input id="repo" placeholder="pseudo/nom-du-repo"></label>
+    <label class="check"><input type="checkbox" id="auto"> Sauvegarde automatique, 3 secondes après chaque modification</label>
+    <p class="hint">Les modifications sont enregistrées dans ton repo grâce au token. Le token reste dans ce navigateur uniquement. Sur un nouvel appareil, colle-le à nouveau.</p>
+    <div class="row">
+      <button type="button" id="export" class="ghost">Exporter le JSON</button>
+      <button type="button" id="import" class="ghost">Importer un JSON</button>
+      <input id="file" type="file" accept="application/json" hidden>
+    </div>
+    <div class="row"><button id="ok" value="ok">Enregistrer les réglages</button><button value="cancel" class="ghost">Fermer</button></div>
+  </form>
+</dialog>
+<dialog id="tuto">
+  <form method="dialog">
+    <h2>Bienvenue dans ton Shiny Living Dex</h2>
+    <p>Tu peux cocher tes Pokémon tout de suite. Pour que ta progression soit enregistrée dans ton repo GitHub (et visible sur tous tes appareils), crée un token, une seule fois :</p>
+    <ol>
+      <li>Ouvre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">la page de création d’un token GitHub</a> et donne-lui un nom.</li>
+      <li>Dans « Repository access », choisis <b>Only select repositories</b> puis ton repo du dex.</li>
+      <li>Dans « Permissions » → « Repository permissions », mets <b>Contents</b> sur <b>Read and write</b>.</li>
+      <li>Clique sur « Generate token » et copie-le.</li>
+      <li>Reviens ici, ouvre les <b>Réglages</b> et colle-le.</li>
+    </ol>
+    <p class="hint">Ensuite, ton dex est sauvegardé automatiquement quelques secondes après chaque modification (désactivable dans les Réglages), et le bouton « Sauvegarder » permet de forcer. Si tu fermes la page avant la fin, le navigateur te prévient. Tu devras recoller le token sur chaque nouvel appareil. Sans token, utilise « Exporter le JSON » dans les Réglages. Cette aide reste accessible avec le bouton « Aide ».</p>
+    <div class="row"><button type="button" id="tutoCfg">Ouvrir les réglages</button><button class="ghost">Plus tard</button></div>
+  </form>
+</dialog>
+<script src="data/names-fr.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
