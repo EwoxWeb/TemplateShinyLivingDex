@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personnalisation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1 id="title">Shiny Living Dex</h1>
+  <div class="actions">
+    <button id="save" disabled>Enregistrer</button>
+    <a class="btn" href="index.html">Retour au dex</a>
+  </div>
+</header>
+<main class="custom">
+  <h2>Personnalisation</h2>
+  <p id="status" role="status"></p>
+  <section>
+    <h2>Général</h2>
+    <label>Titre du site<input id="title-in"></label>
+    <label>Favicon : un emoji<input id="fav-emoji" maxlength="4"></label>
+    <label>Favicon : ou une image (carrée de préférence)<input id="fav-file" type="file" accept="image/*"></label>
+  </section>
+  <section>
+    <h2>Couleurs</h2>
+    <div class="row" id="presets"></div>
+    <div class="colors" id="colors"></div>
+    <div class="row"><button type="button" id="colors-reset" class="ghost">Revenir aux couleurs automatiques (clair ou sombre)</button></div>
+  </section>
+  <section>
+    <h2>Texte et tailles</h2>
+    <label>Police du texte<select id="font"></select></label>
+    <label>Police des titres<select id="hfont"></select></label>
+    <div id="ranges"></div>
+  </section>
+  <section>
+    <h2>Aperçu</h2>
+    <div class="preview">
+      <button type="button" class="cell" aria-pressed="true"><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/shiny/1.png"><span>Bulbizarre</span><em>#1</em></button>
+      <button type="button" class="cell" aria-pressed="true"><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/shiny/4.png"><span>Salamèche</span><em>#4</em></button>
+      <button type="button" class="cell" aria-pressed="false"><img alt="" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/shiny/25.png"><span>Pikachu</span><em>#25</em></button>
+    </div>
+  </section>
+  <p class="hint">L’enregistrement utilise le token des Réglages du dex. La sauvegarde automatique suit l’option de ces Réglages.</p>
+  <div class="row"><button type="button" id="reset" class="ghost">Tout réinitialiser</button></div>
+</main>
+<script src="theme.js"></script>
+<script src="custom.js"></script>
+</body>
+</html>

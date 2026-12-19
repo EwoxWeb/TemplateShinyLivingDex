@@ -60,29 +60,31 @@ function counts(){
   const T=MAX+formIds.length;
   $('count').textContent=`${caught.size} / ${T}`;
   $('fill').style.width=caught.size/T*100+'%';
-  document.querySelectorAll('.tab').forEach((t,i)=>{
-    let n=0,tot;
-    if(GENS[i]){const [a,b]=GENS[i];tot=b-a+1;for(let k=a;k<=b;k++)if(caught.has(k))n++}
-    else{tot=formIds.length;n=formIds.filter(k=>caught.has(k)).length}
+  document.querySelectorAll('.tab').forEach(t=>{
+    const key=t.dataset.k;let n=0,tot;
+    if(key==='all'){tot=T;n=caught.size}
+    else if(key==='forms'){tot=formIds.length;n=formIds.filter(k=>caught.has(k)).length}
+    else{const [a,b]=GENS[key];tot=b-a+1;for(let k=a;k<=b;k++)if(caught.has(k))n++}
     t.querySelector('small').textContent=`${n}/${tot}`;
   });
 }
 
 function renderTabs(){
   $('tabs').innerHTML='';
-  [...GENS,null].forEach((g,i)=>{
-    const b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');
-    b.innerHTML=`${g?'Gén. '+(i+1):'Formes régionales'}<small></small>`;
-    b.onclick=()=>{gen=i;$('q').value='';renderGrid()};
+  ['all',...GENS.map((g,i)=>i),'forms'].forEach(k=>{
+    const b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');b.dataset.k=k;
+    b.innerHTML=`${k==='all'?'Tous':k==='forms'?'Formes régionales':'Gén. '+(k+1)}<small></small>`;
+    b.onclick=()=>{gen=k;$('q').value='';renderGrid()};
     $('tabs').append(b);
   });
 }
 
 function renderGrid(){
-  document.querySelectorAll('.tab').forEach((t,i)=>t.setAttribute('aria-selected',i===gen&&!$('q').value));
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.k===String(gen)&&!$('q').value));
   const q=norm($('q').value.trim());let ids=[];
   if(q){[...Array(MAX).keys()].map(k=>k+1).concat(formIds).forEach(i=>{if(String(i)===q||norm(names[i]||'').includes(q))ids.push(i)})}
-  else if(gen>=GENS.length)ids=formIds.slice();
+  else if(gen==='forms')ids=formIds.slice();
+  else if(gen==='all')ids=[...Array(MAX).keys()].map(k=>k+1).concat(formIds);
   else for(let i=GENS[gen][0];i<=GENS[gen][1];i++)ids.push(i);
   const grid=$('grid');grid.innerHTML='';
   if(!ids.length)status('Aucun Pokémon trouvé. Vérifie l’orthographe ou essaie le numéro.');else status(frOk?'':'Noms français indisponibles : vérifie que le fichier data/names-fr.js est bien dans ton repo.');

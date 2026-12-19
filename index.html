@@ -11,10 +11,11 @@
 </head>
 <body>
 <header>
-  <h1>Shiny Living Dex</h1>
+  <h1 id="title">Shiny Living Dex</h1>
   <div class="total"><b id="count">0 / 1025</b><div class="bar"><i id="fill"></i></div></div>
   <div class="actions">
     <button id="save" disabled>Sauvegarder</button>
+    <a class="btn" href="personnalisation.html">Personnalisation</a>
     <button id="help" class="ghost">Aide</button>
     <button id="cfg" class="ghost">Réglages</button>
   </div>
@@ -47,7 +48,7 @@
     <h2>Bienvenue dans ton Shiny Living Dex</h2>
     <p>Tu peux cocher tes Pokémon tout de suite. Pour que ta progression soit enregistrée dans ton repo GitHub (et visible sur tous tes appareils), crée un token, une seule fois :</p>
     <ol>
-      <li>Ouvre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">la page de création d’un token GitHub</a> et donne-lui un nom.</li>
+      <li>Ouvre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">la page de création d’un token GitHub</a> et donne-lui un nom. Dans « Expiration », choisis <b>No expiration</b>.</li>
       <li>Dans « Repository access », choisis <b>Only select repositories</b> puis ton repo du dex.</li>
       <li>Dans « Permissions » → « Repository permissions », mets <b>Contents</b> sur <b>Read and write</b>.</li>
       <li>Clique sur « Generate token » et copie-le.</li>
@@ -57,6 +58,7 @@
     <div class="row"><button type="button" id="tutoCfg">Ouvrir les réglages</button><button class="ghost">Plus tard</button></div>
   </form>
 </dialog>
+<script src="theme.js"></script>
 <script src="data/names-fr.js"></script>
 <script src="app.js"></script>
 </body>
